@@ -1,0 +1,32 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      OLLAMA_HOST: "http://ollama:11434"   # reach Ollama by its service name, not the host
+    volumes:
+      - ./data:/app/data        # read-write: SapBERT embedding cache is written here
+      - ./models:/app/models:ro
+    depends_on:
+      - ollama
+    mem_limit: 2g
+    mem_reservation: 1g
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama   # swap for a bind-mount of an existing local Ollama folder if you have one
+    # qwen3:8b is ~6GB once loaded (observed via `ollama ps`); limit below has some margin.
+    # No GPU passthrough configured, so this runs CPU-only - add the NVIDIA Container
+    # Toolkit config if GPU acceleration is needed.
+    mem_limit: 8g
+    mem_reservation: 6g
+
+volumes:
+  ollama_data:
+
+# First run: after `docker compose up`, pull the model once with:
+#   docker compose exec ollama ollama pull qwen3:8b

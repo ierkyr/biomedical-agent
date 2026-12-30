@@ -1,0 +1,20 @@
+# Datasets and model weights - not mine to redistribute, see README
+data/
+models/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+
+# Generated/cached (regenerated automatically on first run)
+*.pkl
+
+# Editor/OS junk
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
